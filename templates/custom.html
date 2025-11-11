@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Payslip Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">PAYSLIP GENERATOR</h1>
+            <h2>Generate Professional Payslips for Your Company</h2>
+            <p class="subtitle">Free & Open Source - Works for Any Company</p>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Standard Template</a>
+                <a href="/custom" class="nav-link active">Custom Template</a>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <div class="company-section">
+                <h3>Step 1: Enter Your Company Details</h3>
+                <p class="instructions">Fill in your company information to brand the payslips</p>
+                
+                <div class="company-form">
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" placeholder="e.g., ABC Corporation Pvt Ltd" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyAddress">Company Address *</label>
+                        <textarea id="companyAddress" rows="3" placeholder="Full address with city, state, and pin code" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="companyPhone">Phone Number *</label>
+                            <input type="tel" id="companyPhone" placeholder="e.g., +91 9876543210" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="companyEmail">Email Address *</label>
+                            <input type="email" id="companyEmail" placeholder="e.g., hr@company.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyLogo">Company Logo (Optional)</label>
+                        <input type="file" id="companyLogo" accept="image/*">
+                        <small>Upload your company logo (PNG, JPG recommended)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-fields-section">
+                <h3>Step 2: Define Your Payslip Fields</h3>
+                <p class="instructions">Add custom fields that you want in your payslip template</p>
+                
+                <div class="default-fields-info">
+                    <h4>Default Fields (Always Included):</h4>
+                    <div class="default-fields-list">
+                        <span class="field-tag">Employee Code</span>
+                        <span class="field-tag">Employee Name</span>
+                        <span class="field-tag">Department</span>
+                        <span class="field-tag">Account Number</span>
+                        <span class="field-tag">Month/Year</span>
+                    </div>
+                </div>
+
+                <div class="custom-fields-container">
+                    <h4>Add Your Custom Fields:</h4>
+                    <div id="customFieldsList">
+                        <div class="custom-field-item">
+                            <input type="text" class="field-name-input" placeholder="Field Name (e.g., Basic Salary)" value="Basic Salary">
+                            <select class="field-type-select">
+                                <option value="number">Number/Amount</option>
+                                <option value="text">Text</option>
+                                <option value="date">Date</option>
+                            </select>
+                            <select class="field-category-select">
+                                <option value="earnings">Earnings</option>
+                                <option value="deductions">Deductions</option>
+                                <option value="other">Other Info</option>
+                            </select>
+                            <button class="remove-field-btn" onclick="removeField(this)">×</button>
+                        </div>
+                    </div>
+                    <button class="add-field-btn" id="addFieldBtn">+ Add Field</button>
+                </div>
+
+                <button class="download-template-btn" id="downloadCustomTemplateBtn">Download Custom Excel Template</button>
+            </div>
+
+            <div class="upload-section" id="uploadSection" style="display: none;">
+                <h3>Step 3: Upload Filled Excel File</h3>
+                <p class="instructions">Upload the custom Excel file you just filled with employee data</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag and drop your filled Excel file here</p>
+                    <p class="upload-subtext">or</p>
+                    <button class="browse-btn" id="browseBtn">Browse Files</button>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <p><strong>Selected File:</strong> <span id="fileName"></span></p>
+                    <button class="generate-btn" id="generateBtn">Generate Custom Payslips</button>
+                </div>
+            </div>
+
+            <div class="status-section" id="statusSection" style="display: none;">
+                <div class="status-message" id="statusMessage"></div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="download-section" id="downloadSection" style="display: none;">
+                <h3>Payslips Generated Successfully!</h3>
+                <p id="downloadMessage"></p>
+                <div class="download-buttons" id="downloadButtons"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Universal Payslip Generator - Free & Open Source</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+</body>
+</html>
